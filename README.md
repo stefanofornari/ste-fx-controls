@@ -70,6 +70,8 @@ Extends `Pane`. Renders menu items as wedge-shaped segments around a central hub
 |--------|-------------|-------------|
 | `setSelectionCallback(MenuItemSelectionCallback callback)` | `void` | Sets or updates the selection callback |
 | `selectedItem()` | `MenuItem<?>` | Returns the currently selected item (null if none) |
+| `select(MenuItem<?>)` | `void` | Programmatically selects an item for visuals only, without firing the selection callback; `null` clears the selection |
+| `clearSelection()` | `void` | Clears the visual selection without firing the selection callback |
 | `items()` | `ObservableList<MenuItem<?>>` | Returns the list of menu items |
 | `labels()` | `ObservableList<Text>` | Returns a read-only view of the label text nodes, in item order |
 | `diameterProperty()` | `DoubleProperty` | Overall circular footprint (default `270`); bindable |

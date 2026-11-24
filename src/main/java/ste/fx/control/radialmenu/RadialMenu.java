@@ -125,6 +125,24 @@ public class RadialMenu extends Pane {
         return selectedItem;
     }
 
+    /**
+     * Selects the given item without invoking the selection callback, so callers
+     * can preselect a mode or restore a visual state programmatically.
+     *
+     * @param item the item to select, or {@code null} to clear the selection
+     * @throws IllegalArgumentException if the item does not belong to this menu
+     */
+    public final void select(MenuItem<?> item) {
+        if (item != null && !items.contains(item)) {
+            throw new IllegalArgumentException("item is not part of this menu");
+        }
+        applySelection(item);
+    }
+
+    public final void clearSelection() {
+        applySelection(null);
+    }
+
     public final DoubleProperty diameterProperty() {
         return diameter;
     }
@@ -464,14 +482,18 @@ public class RadialMenu extends Pane {
     }
 
     private void selectItem(MenuItem<?> item) {
+        applySelection(item);
+        if (selectionCallback != null) {
+            selectionCallback.onSelection(item);
+        }
+    }
+
+    private void applySelection(MenuItem<?> item) {
         selectedItem = item;
         for (int i = 0; i < segments.size(); i++) {
             boolean selected = items.get(i) == selectedItem;
             segments.get(i).pseudoClassStateChanged(SELECTED_PSEUDO_CLASS, selected);
             setLabelPseudoClass(i, SELECTED_PSEUDO_CLASS, selected);
-        }
-        if (selectionCallback != null) {
-            selectionCallback.onSelection(item);
         }
     }
 
