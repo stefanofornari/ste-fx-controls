@@ -8,7 +8,7 @@ This project delivers a reusable JavaFX radial menu component and a simple demo 
 This scope covers FR-2 from the feature-request library: making the control's overall footprint a bindable, runtime-adjustable `diameter`, with the hub proportion exposed as `innerRadiusRatio`, so a host application can bind the menu to another control's size (for example, the current prompt input height) and keep the menu circular and layout-stable. The deliverable is the sizing API, geometry that rescales around the centre of its own square, clipped rendering with a uniform stroke, defined behaviour for invalid values, and a demo that exercises runtime resizing. Label rendering rules stay as they are; only their behaviour under a diameter change is in scope.
 
 Domain scopes:
-- [ActionTitledPane and the rename to ste-fx-components](action-titled-pane/scope.md)
+- [ActionTitledPane and the rename to ste-fx-controls](action-titled-pane/scope.md)
 
 ## In-Scope Capabilities
 

@@ -2,7 +2,7 @@
 
 ## Identity
 
-- **Name**: ste-fx-components
+- **Name**: ste-fx-controls
 - **Version**: 0.0.0-SNAPSHOT
 - **Summary**: Reusable JavaFX components for desktop applications: a radial menu and a titled pane with actions in its title.
 

@@ -137,7 +137,7 @@ public class App extends Application {
         // Load radial menu AtlantaFX integration at scene level
         scene.getStylesheets().add(getClass().getResource("/ste/fx/control/radialmenu/radial-menu-atlantafx.css").toExternalForm());
         scene.getStylesheets().add(getClass().getResource("/ste/fx/control/demo.css").toExternalForm());
-        primaryStage.setTitle("STE FX Components Demo");
+        primaryStage.setTitle("STE FX Controls Demo");
         primaryStage.setScene(scene);
         primaryStage.show();
         // never let the window shrink below the size that shows every widget

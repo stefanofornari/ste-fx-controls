@@ -1,5 +1,5 @@
 /*
- * Copyright 2026 the original author or authors from the ste-fx-components project (https://github.com/stefanofornari/fx-radial-menu)
+ * Copyright 2026 the original author or authors from the ste-fx-controls project (https://github.com/stefanofornari/fx-radial-menu)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.

@@ -1,4 +1,4 @@
-# ste-fx-components
+# ste-fx-controls
 
 A set of reusable JavaFX components:
 
@@ -12,7 +12,7 @@ A set of reusable JavaFX components:
 ```xml
 <dependency>
     <groupId>com.github.stefanofornari</groupId>
-    <artifactId>ste-fx-components</artifactId>
+    <artifactId>ste-fx-controls</artifactId>
     <version>0.0.0-SNAPSHOT</version>
 </dependency>
 ```

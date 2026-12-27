@@ -1,9 +1,9 @@
-# Project Name: ste-fx-components (ActionTitledPane domain)
+# Project Name: ste-fx-controls (ActionTitledPane domain)
 **Version:** 0.1.0
 
 ## Overall Description
 
-The library grows from a single radial menu into a container of reusable JavaFX components, and is renamed from `fx-radial-menu` to `ste-fx-components`.
+The library grows from a single radial menu into a container of reusable JavaFX components, and is renamed from `fx-radial-menu` to `ste-fx-controls`.
 
 **Rename** — the Maven artifact and the project name change. The `groupId`, the version and the `ste.fx.control` packages stay, so consumers only change the dependency.
 
@@ -19,7 +19,7 @@ The library grows from a single radial menu into a container of reusable JavaFX 
 ## In-Scope Capabilities
 
 * **library**:
-  - [ ] Rename the artifact and project to `ste-fx-components`.
+  - [ ] Rename the artifact and project to `ste-fx-controls`.
   - [ ] Update the README and the project overview to present a component library.
   - [ ] Make `javafx-controls` a required dependency.
 
@@ -56,5 +56,5 @@ The library grows from a single radial menu into a container of reusable JavaFX 
 - titled-pane
 - actions
 - action-titled-pane
-- ste-fx-components
+- ste-fx-controls
 - rename
