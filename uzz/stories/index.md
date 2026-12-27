@@ -23,12 +23,12 @@
 | id | title | status |
 |---|---|---|
 | documentation/US-000006 | Create developer documentation (README) for human and LLM consumption | DONE |
-| documentation/US-000010 | Make ActionTitledPane available to developers | TODO |
+| documentation/US-000010 | Make ActionTitledPane available to developers | WIP |
 
 ## action-titled-pane
 | id | title | status |
 |---|---|---|
-| action-titled-pane/US-000009 | Act on a pane from its title | TODO |
+| action-titled-pane/US-000009 | Act on a pane from its title | WIP |
 
 ### Keywords
 - stories

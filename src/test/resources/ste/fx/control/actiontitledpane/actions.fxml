@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import ste.fx.control.actiontitledpane.ActionTitledPane?>
+
+<ActionTitledPane text="Title" xmlns:fx="http://javafx.com/fxml/1">
+   <actions>
+      <Button text="Copy"/>
+   </actions>
+</ActionTitledPane>

@@ -1,0 +1,8 @@
+/* Layout of the title only: the look of the actions is up to the application. */
+.action-titled-pane > .title .title-header {
+    -fx-spacing: 6px;
+}
+
+.action-titled-pane > .title .title-actions {
+    -fx-spacing: 4px;
+}

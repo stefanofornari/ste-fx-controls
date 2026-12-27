@@ -16,16 +16,22 @@
 package ste.fx.control;
 
 import atlantafx.base.theme.PrimerLight;
+import ste.fx.control.actiontitledpane.ActionTitledPane;
 import ste.fx.control.radialmenu.MenuItem;
 import ste.fx.control.radialmenu.RadialMenu;
 import javafx.application.Application;
 import javafx.beans.binding.Bindings;
 import javafx.scene.Scene;
+import javafx.scene.control.Button;
 import javafx.scene.control.CheckBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.Slider;
 import javafx.scene.layout.Pane;
+import javafx.scene.input.Clipboard;
+import javafx.scene.input.ClipboardContent;
+import javafx.scene.layout.Priority;
 import javafx.scene.layout.StackPane;
+import javafx.scene.layout.VBox;
 import javafx.scene.shape.Circle;
 import javafx.stage.Stage;
 
@@ -35,9 +41,11 @@ public class App extends Application {
     // space reserved at the bottom for the sliders, labels and checkbox
     private static final double CONTROLS_HEIGHT = 140;
     private static final double MARGIN = 10;
+    // space reserved at the top for the titled pane, when expanded
+    private static final double PANE_HEIGHT = 80;
     private static final double SCENE_WIDTH = 500;
     // the largest menu fits above the controls without overlapping them
-    private static final double SCENE_HEIGHT = MAX_DIAMETER + CONTROLS_HEIGHT + 2 * MARGIN;
+    private static final double SCENE_HEIGHT = PANE_HEIGHT + MAX_DIAMETER + CONTROLS_HEIGHT + 2 * MARGIN;
 
     @Override
     public void start(Stage primaryStage) {
@@ -122,16 +130,36 @@ public class App extends Application {
 
         canvasPane.getChildren().addAll(radialMenu, hubStack, hubCheck, sizeSlider, sizeValue, hubSlider, hubValue);
 
-        Scene scene = new Scene(canvasPane, SCENE_WIDTH, SCENE_HEIGHT);
+        VBox root = new VBox(actionTitledPane(), canvasPane);
+        VBox.setVgrow(canvasPane, Priority.ALWAYS);
+
+        Scene scene = new Scene(root, SCENE_WIDTH, SCENE_HEIGHT);
         // Load radial menu AtlantaFX integration at scene level
         scene.getStylesheets().add(getClass().getResource("/ste/fx/control/radialmenu/radial-menu-atlantafx.css").toExternalForm());
         scene.getStylesheets().add(getClass().getResource("/ste/fx/control/demo.css").toExternalForm());
-        primaryStage.setTitle("Radial Menu Demo");
+        primaryStage.setTitle("STE FX Components Demo");
         primaryStage.setScene(scene);
         primaryStage.show();
         // never let the window shrink below the size that shows every widget
         primaryStage.setMinWidth(primaryStage.getWidth());
         primaryStage.setMinHeight(primaryStage.getHeight());
+    }
+
+    private ActionTitledPane actionTitledPane() {
+        Label text = new Label("The button in the title copies this text.");
+
+        Button copy = new Button("Copy");
+        copy.setOnAction(e -> {
+            ClipboardContent content = new ClipboardContent();
+            content.putString(text.getText());
+            Clipboard.getSystemClipboard().setContent(content);
+        });
+
+        ActionTitledPane pane = new ActionTitledPane();
+        pane.setText("ActionTitledPane");
+        pane.setContent(text);
+        pane.actions().add(copy);
+        return pane;
     }
 
     public static void main(String[] args) {

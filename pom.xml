@@ -5,7 +5,7 @@
     <modelVersion>4.0.0</modelVersion>
 
     <groupId>com.github.stefanofornari</groupId>
-    <artifactId>fx-radial-menu</artifactId>
+    <artifactId>ste-fx-components</artifactId>
     <version>0.0.0-SNAPSHOT</version>
 
     <properties>
@@ -21,8 +21,13 @@
             <groupId>org.openjfx</groupId>
             <artifactId>javafx-controls</artifactId>
             <version>${javafx.version}</version>
-            <!-- only the demo App uses controls; the RadialMenu itself needs graphics only -->
-            <optional>true</optional>
+        </dependency>
+        <dependency>
+            <groupId>org.openjfx</groupId>
+            <artifactId>javafx-fxml</artifactId>
+            <version>${javafx.version}</version>
+            <!-- only to test the FXML declaration of actions -->
+            <scope>test</scope>
         </dependency>
         <dependency>
             <groupId>org.openjfx</groupId>
@@ -92,5 +97,5 @@
             </plugin>
         </plugins>
     </build>
-    <name>FX Radial Menu</name>
+    <name>STE FX Components</name>
 </project>
