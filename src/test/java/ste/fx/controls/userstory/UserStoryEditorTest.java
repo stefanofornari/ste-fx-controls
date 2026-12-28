@@ -76,8 +76,8 @@ class UserStoryEditorTest extends ApplicationTest {
         final UserStory story = story();
         show(story);
 
-        clickOn("#titleField").push(javafx.scene.input.KeyCode.END).write(" edited");
-        clickOn("#wantArea").write(" more");
+        Inputs.type(this, "#titleField", " edited");
+        Inputs.type(this, "#wantArea", " more");
         interact(() -> lookup("#statusBox").queryAs(ComboBox.class).setValue(UserStoryStatus.DONE));
 
         then(story.title()).isEqualTo("A title edited");
@@ -120,7 +120,7 @@ class UserStoryEditorTest extends ApplicationTest {
         show(first);
         show(new UserStory());
 
-        clickOn("#titleField").write("typed");
+        Inputs.type(this, "#titleField", "typed");
 
         then(first.title()).isEqualTo("A title");
     }

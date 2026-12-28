@@ -67,7 +67,7 @@ class UserStoryEditorNotesTest extends ApplicationTest {
         final UserStory story = new UserStory();
         show(story);
 
-        clickOn("#notesArea").write("one").type(javafx.scene.input.KeyCode.ENTER).write("two");
+        Inputs.type(this, "#notesArea", "one\ntwo");
 
         then(story.notes()).isEqualTo("one\ntwo");
     }

@@ -86,7 +86,7 @@ class UserStoryEditorScenariosTest extends ApplicationTest {
     void add_a_scenario() {
         final UserStory story = show("Scenario: A", "Scenario: B");
 
-        clickOn("#addScenarioButton");
+        Inputs.press(this, "#addScenarioButton");
 
         then(story.scenarios()).hasSize(3);
         then(story.scenarios().get(2)).startsWith("Scenario:").contains("Given", "When", "Then");
@@ -149,7 +149,7 @@ class UserStoryEditorScenariosTest extends ApplicationTest {
         press(0, "scenario-delete-button");
 
         press(2, "scenario-up-button");
-        clickOn("#addScenarioButton");
+        Inputs.press(this, "#addScenarioButton");
 
         then(titles()).startsWith("Scenario: A", "Scenario: C", "Scenario: B");
         then(lookup(".scenario-undo-button").queryAll()).hasSize(1);

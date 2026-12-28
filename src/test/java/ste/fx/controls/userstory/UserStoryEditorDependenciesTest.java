@@ -59,7 +59,7 @@ class UserStoryEditorDependenciesTest extends ApplicationTest {
         final UserStory story = new UserStory();
         show(story);
 
-        clickOn("#dependenciesField").write("US-000010");
+        Inputs.type(this, "#dependenciesField", "US-000010");
 
         then(story.dependencies()).containsExactly("US-000010");
     }
@@ -69,7 +69,7 @@ class UserStoryEditorDependenciesTest extends ApplicationTest {
         final UserStory story = new UserStory();
         show(story);
 
-        clickOn("#dependenciesField").write("  US-000001 ,US-000002,   US-000003  ");
+        Inputs.type(this, "#dependenciesField", "  US-000001 ,US-000002,   US-000003  ");
 
         then(story.dependencies()).containsExactly("US-000001", "US-000002", "US-000003");
     }
@@ -79,7 +79,7 @@ class UserStoryEditorDependenciesTest extends ApplicationTest {
         final UserStory story = new UserStory();
         show(story);
 
-        clickOn("#dependenciesField").write("US-000010, , US-000010,,US-000011");
+        Inputs.type(this, "#dependenciesField", "US-000010, , US-000010,,US-000011");
 
         then(story.dependencies()).containsExactly("US-000010", "US-000011");
     }
@@ -110,7 +110,7 @@ class UserStoryEditorDependenciesTest extends ApplicationTest {
         final UserStory story = new UserStory();
         show(story);
 
-        clickOn("#dependenciesField").write("US-000010,");
+        Inputs.type(this, "#dependenciesField", "US-000010,");
 
         then(field().getText()).isEqualTo("US-000010,");
     }
@@ -121,7 +121,7 @@ class UserStoryEditorDependenciesTest extends ApplicationTest {
         show(first);
         show(new UserStory());
 
-        clickOn("#dependenciesField").write("US-000010");
+        Inputs.type(this, "#dependenciesField", "US-000010");
 
         then(first.dependencies()).isEmpty();
     }
