@@ -9,6 +9,7 @@ This scope covers FR-2 from the feature-request library: making the control's ov
 
 Domain scopes:
 - [ActionTitledPane and the rename to ste-fx-controls](action-titled-pane/scope.md)
+- [UserStoryEditor](user-story-editor/scope.md)
 
 ## In-Scope Capabilities
 

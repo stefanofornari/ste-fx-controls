@@ -24,11 +24,17 @@
 |---|---|---|
 | documentation/US-000006 | Create developer documentation (README) for human and LLM consumption | DONE |
 | documentation/US-000010 | Make ActionTitledPane available to developers | WIP |
+| documentation/US-000078 | Make UserStoryEditor available to developers | TODO |
 
 ## action-titled-pane
 | id | title | status |
 |---|---|---|
 | action-titled-pane/US-000009 | Act on a pane from its title | WIP |
+
+## user-story-editor
+| id | title | status |
+|---|---|---|
+| user-story-editor/US-000077 | Edit a user story in any application | TODO |
 
 ### Keywords
 - stories
