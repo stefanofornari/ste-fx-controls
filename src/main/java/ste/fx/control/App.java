@@ -19,8 +19,12 @@ import atlantafx.base.theme.PrimerLight;
 import ste.fx.control.actiontitledpane.ActionTitledPane;
 import ste.fx.control.radialmenu.MenuItem;
 import ste.fx.control.radialmenu.RadialMenu;
+import ste.fx.controls.userstory.UserStory;
+import ste.fx.controls.userstory.UserStoryEditor;
+import ste.fx.controls.userstory.UserStoryMarkdown;
 import javafx.application.Application;
 import javafx.beans.binding.Bindings;
+import javafx.geometry.Insets;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.CheckBox;
@@ -45,7 +49,9 @@ public class App extends Application {
     private static final double PANE_HEIGHT = 80;
     private static final double SCENE_WIDTH = 500;
     // the largest menu fits above the controls without overlapping them
-    private static final double SCENE_HEIGHT = PANE_HEIGHT + MAX_DIAMETER + CONTROLS_HEIGHT + 2 * MARGIN;
+    // the button that opens the user story editor
+    private static final double BUTTON_HEIGHT = 40;
+    private static final double SCENE_HEIGHT = PANE_HEIGHT + BUTTON_HEIGHT + MAX_DIAMETER + CONTROLS_HEIGHT + 2 * MARGIN;
 
     @Override
     public void start(Stage primaryStage) {
@@ -130,7 +136,11 @@ public class App extends Application {
 
         canvasPane.getChildren().addAll(radialMenu, hubStack, hubCheck, sizeSlider, sizeValue, hubSlider, hubValue);
 
-        VBox root = new VBox(actionTitledPane(), canvasPane);
+        Button storyButton = new Button("User story editor...");
+        storyButton.setOnAction(e -> storyWindow(primaryStage).show());
+
+        VBox root = new VBox(actionTitledPane(), storyButton, canvasPane);
+        VBox.setMargin(storyButton, new Insets(MARGIN, MARGIN, 0, MARGIN));
         VBox.setVgrow(canvasPane, Priority.ALWAYS);
 
         Scene scene = new Scene(root, SCENE_WIDTH, SCENE_HEIGHT);
@@ -160,6 +170,55 @@ public class App extends Application {
         pane.setContent(text);
         pane.actions().add(copy);
         return pane;
+    }
+
+    // An example of an application using the editor: it gives it a story and
+    // decides whether the user can change it.
+    private Stage storyWindow(Stage owner) {
+        UserStoryEditor editor = new UserStoryEditor();
+        editor.story(sampleStory());
+        VBox.setVgrow(editor, Priority.ALWAYS);
+
+        CheckBox readOnly = new CheckBox("Read-only");
+        readOnly.setPadding(new Insets(MARGIN));
+        editor.readOnlyProperty().bind(readOnly.selectedProperty());
+
+        Stage stage = new Stage();
+        stage.initOwner(owner);
+        stage.setTitle("User story editor");
+        stage.setScene(new Scene(new VBox(readOnly, editor), 700, 600));
+        return stage;
+    }
+
+    private UserStory sampleStory() {
+        return new UserStoryMarkdown().parse("""
+            ## US-000001 — Search the catalogue
+
+            ### User Story
+
+            ```
+            AS A Reader
+            I WANT to search the catalogue by title
+            SO THAT I find a book quickly
+            ```
+
+            #### Status
+            TODO
+
+            ### Acceptance Criteria
+
+            ```gherkin
+            Scenario: Matching title
+              Given a catalogue containing "Dune"
+              When the Reader searches for "dune"
+              Then "Dune" is listed
+
+            Scenario: No match
+              Given an empty catalogue
+              When the Reader searches for "dune"
+              Then no book is listed
+            ```
+            """);
     }
 
     public static void main(String[] args) {

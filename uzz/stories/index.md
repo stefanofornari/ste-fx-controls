@@ -24,7 +24,7 @@
 |---|---|---|
 | documentation/US-000006 | Create developer documentation (README) for human and LLM consumption | DONE |
 | documentation/US-000010 | Make ActionTitledPane available to developers | WIP |
-| documentation/US-000078 | Make UserStoryEditor available to developers | TODO |
+| documentation/US-000078 | Make UserStoryEditor available to developers | WIP |
 
 ## action-titled-pane
 | id | title | status |
@@ -34,7 +34,17 @@
 ## user-story-editor
 | id | title | status |
 |---|---|---|
-| user-story-editor/US-000077 | Edit a user story in any application | TODO |
+| user-story-editor/US-000064 | UserStory JavaFX Model with Markdown Round-Trip | DONE |
+| user-story-editor/US-000065 | UserStoryEditor Control with Header Fields | DONE |
+| user-story-editor/US-000066 | Edit Story Dependencies | DONE |
+| user-story-editor/US-000067 | Edit Gherkin Acceptance Scenarios | DONE |
+| user-story-editor/US-000068 | Edit Technical Context and Notes | DONE |
+| user-story-editor/US-000070 | Raw Markdown Tab Synchronized with Structured View | TODO |
+| user-story-editor/US-000071 | Markdown Preview Button | TODO |
+| user-story-editor/US-000072 | Unsaved-Changes Indication | TODO |
+| user-story-editor/US-000073 | Read-Only Mode | WIP |
+| user-story-editor/US-000076 | Constrain Dependencies to Existing User Stories (deferred) | TODO |
+| user-story-editor/US-000077 | Edit a user story in any application | WIP |
 
 ### Keywords
 - stories
