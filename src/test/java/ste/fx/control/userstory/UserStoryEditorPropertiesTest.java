@@ -13,7 +13,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package ste.fx.controls.userstory;
+package ste.fx.control.userstory;
 
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
@@ -200,7 +200,7 @@ class UserStoryEditorPropertiesTest extends ApplicationTest {
     void editor_can_be_declared_in_fxml() throws IOException {
         final String fxml = """
             <?xml version="1.0" encoding="UTF-8"?>
-            <?import ste.fx.controls.userstory.UserStoryEditor?>
+            <?import ste.fx.control.userstory.UserStoryEditor?>
             <UserStoryEditor readOnly="true" domainEditable="false"/>
             """;
         final UserStoryEditor[] loaded = new UserStoryEditor[1];

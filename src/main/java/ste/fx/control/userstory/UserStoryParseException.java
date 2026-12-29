@@ -13,11 +13,17 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package ste.fx.controls.userstory;
+package ste.fx.control.userstory;
 
 /**
- * Workflow status of a user story, as defined by the Uzzo user story standard.
+ * Thrown when a text cannot be parsed as an Uzzo user story markdown document.
  */
-public enum UserStoryStatus {
-    TODO, WIP, DONE, BLOCKED
+public class UserStoryParseException extends IllegalArgumentException {
+
+    /**
+     * @param message a description of what is wrong with the markdown
+     */
+    public UserStoryParseException(final String message) {
+        super(message);
+    }
 }
