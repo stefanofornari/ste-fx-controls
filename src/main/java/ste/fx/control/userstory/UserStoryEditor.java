@@ -127,8 +127,6 @@ public class UserStoryEditor extends VBox {
     @FXML
     protected VBox notesForm;
     @FXML
-    protected TextArea technicalContextArea;
-    @FXML
     protected TextArea notesArea;
     @FXML
     protected ScrollPane scenarioScroll;
@@ -213,7 +211,7 @@ public class UserStoryEditor extends VBox {
     private void initializeReadOnly() {
         final var editable = readOnly.not();
         List.of(idField, titleField, roleField, wantArea, soThatArea, dependenciesField,
-                technicalContextArea, notesArea)
+                notesArea)
             .forEach(field -> field.editableProperty().bind(editable));
         domainField.editableProperty().bind(editable.and(domainEditable));
         statusBox.disableProperty().bind(readOnly);
@@ -404,7 +402,6 @@ public class UserStoryEditor extends VBox {
             wantArea.textProperty().unbindBidirectional(oldStory.wantProperty());
             soThatArea.textProperty().unbindBidirectional(oldStory.soThatProperty());
             statusBox.valueProperty().unbindBidirectional(oldStory.statusProperty());
-            technicalContextArea.textProperty().unbindBidirectional(oldStory.technicalContextProperty());
             notesArea.textProperty().unbindBidirectional(oldStory.notesProperty());
         }
         headerForm.setDisable(newStory == null);
@@ -418,7 +415,6 @@ public class UserStoryEditor extends VBox {
             wantArea.clear();
             soThatArea.clear();
             statusBox.setValue(null);
-            technicalContextArea.clear();
             notesArea.clear();
             return;
         }
@@ -429,7 +425,6 @@ public class UserStoryEditor extends VBox {
         wantArea.textProperty().bindBidirectional(newStory.wantProperty());
         soThatArea.textProperty().bindBidirectional(newStory.soThatProperty());
         statusBox.valueProperty().bindBidirectional(newStory.statusProperty());
-        technicalContextArea.textProperty().bindBidirectional(newStory.technicalContextProperty());
         notesArea.textProperty().bindBidirectional(newStory.notesProperty());
     }
 }

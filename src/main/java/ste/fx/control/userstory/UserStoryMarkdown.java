@@ -129,7 +129,11 @@ public class UserStoryMarkdown implements Safe {
         } else {
             story.dependencies().forEach(d -> out.append("- ").append(d).append('\n'));
         }
-        out.append("\n#### Technical Context & Constraints\n").append(story.technicalContext()).append("\n\n");
+        out.append('\n');
+        // no longer part of the template: written back only for stories that have it
+        if (!story.technicalContext().isEmpty()) {
+            out.append("#### Technical Context & Constraints\n").append(story.technicalContext()).append("\n\n");
+        }
         out.append("#### Notes\n").append(story.notes()).append("\n\n");
         out.append("### Acceptance Criteria\n\n```gherkin\n");
         out.append(String.join("\n\n", story.scenarios())).append("\n```\n\n");
