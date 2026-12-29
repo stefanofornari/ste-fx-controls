@@ -2,7 +2,7 @@
 
 ## Design decisions
 
-- Package `ste.fx.controls.userstory`: `UserStory` (model), `UserStoryStatus`, `UserStoryMarkdown` (parse/render), `UserStoryParseException`.
+- Package `ste.fx.control.userstory`: `UserStory` (model), `UserStoryStatus`, `UserStoryMarkdown` (parse/render), `UserStoryParseException`.
 - `UserStory.toMarkdown()` delegates to `UserStoryMarkdown`; there is no static `fromMarkdown`, per the no-static rule — use `new UserStoryMarkdown().parse(text)`.
 - **References and keywords are modelled too** (observable lists), beyond the field list in the story, so that load → save never drops them.
 - Text properties are never null (empty string); `status(null)` resets to `TODO`.

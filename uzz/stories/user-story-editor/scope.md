@@ -5,7 +5,7 @@
 
 `UserStoryEditor` is a JavaFX control to edit a user story in the Uzzo story format. It is added to the scene like any other control, from Java or FXML, and serves a user writing a story or reviewing one proposed to them, for example by an LLM.
 
-It lives in the package `ste.fx.controls.userstory`, together with its model (`UserStory`, `UserStoryStatus`) and the markdown conversion (`UserStoryMarkdown`, `UserStoryParseException`).
+It lives in the package `ste.fx.control.userstory`, together with its model (`UserStory`, `UserStoryStatus`) and the markdown conversion (`UserStoryMarkdown`, `UserStoryParseException`).
 
 **Model** — `UserStory` holds ID, domain, title, role, want, so-that, status, dependencies, technical context, notes, acceptance scenarios, references and keywords as JavaFX properties and lists. It renders to markdown and parses back to an equal story.
 
