@@ -37,6 +37,7 @@ public class UserStory {
     private final StringProperty domain = new SimpleStringProperty("");
     private final StringProperty title = new SimpleStringProperty("");
     private final StringProperty role = new SimpleStringProperty("");
+    private final StringProperty article = new SimpleStringProperty("A");
     private final StringProperty want = new SimpleStringProperty("");
     private final StringProperty soThat = new SimpleStringProperty("");
     private final ObjectProperty<UserStoryStatus> status = new SimpleObjectProperty<>(UserStoryStatus.TODO);
@@ -74,6 +75,13 @@ public class UserStory {
     public void role(final String value) { role.set(text(value)); }
     /** @return the role property */
     public StringProperty roleProperty() { return role; }
+
+    /** @return the article before the role: {@code A} (default) or {@code AN} */
+    public String article() { return article.get(); }
+    /** @param value {@code AN}, or anything else for {@code A} */
+    public void article(final String value) { article.set("AN".equals(value) ? "AN" : "A"); }
+    /** @return the article property */
+    public StringProperty articleProperty() { return article; }
 
     /** @return the "I WANT" goal */
     public String want() { return want.get(); }
@@ -136,7 +144,7 @@ public class UserStory {
         }
         return other instanceof UserStory s
             && id().equals(s.id()) && title().equals(s.title())
-            && role().equals(s.role()) && want().equals(s.want()) && soThat().equals(s.soThat())
+            && article().equals(s.article()) && role().equals(s.role()) && want().equals(s.want()) && soThat().equals(s.soThat())
             && status() == s.status()
             && technicalContext().equals(s.technicalContext()) && notes().equals(s.notes())
             && dependencies.equals(s.dependencies) && scenarios.equals(s.scenarios)
@@ -145,7 +153,7 @@ public class UserStory {
 
     @Override
     public int hashCode() {
-        return Objects.hash(id(), title(), role(), want(), soThat(), status(),
+        return Objects.hash(id(), title(), article(), role(), want(), soThat(), status(),
             technicalContext(), notes(), dependencies, scenarios, references, keywords);
     }
 
