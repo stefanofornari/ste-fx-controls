@@ -200,6 +200,11 @@ public class UserStoryMarkdownTest {
     }
 
     @Test
+    public void a_story_without_technical_context_does_not_get_the_section() {
+        then(new UserStory().toMarkdown()).doesNotContain("Technical Context");
+    }
+
+    @Test
     public void list_properties_are_observable() {
         final UserStory story = new UserStory();
         final List<Object> events = new ArrayList<>();
