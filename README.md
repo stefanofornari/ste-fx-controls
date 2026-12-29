@@ -327,6 +327,7 @@ Each property has the accessors `story()` / `story(value)`, `domainEditable()` /
 | Identifier | `id()` | `String` |
 | Domain | `domain()` | `String` |
 | Title | `title()` | `String` |
+| AS A / AS AN | `article()` | `String` |
 | AS A | `role()` | `String` |
 | I WANT | `want()` | `String` |
 | SO THAT | `soThat()` | `String` |
