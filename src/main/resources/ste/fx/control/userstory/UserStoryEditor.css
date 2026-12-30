@@ -6,7 +6,3 @@
     -fx-font-size: 1em;
     -fx-font-weight: normal;
 }
-
-.user-story-editor .scenario-text {
-    -fx-font-family: monospace;
-}
