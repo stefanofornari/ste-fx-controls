@@ -19,5 +19,5 @@ package ste.fx.control.userstory;
  * Workflow status of a user story, as defined by the Uzzo user story standard.
  */
 public enum UserStoryStatus {
-    TODO, WIP, DONE, BLOCKED
+    TODO, WIP, DONE, BLOCKED, CLOSED
 }

@@ -330,7 +330,7 @@ Each property has the accessors `story()` / `story(value)`, `domainEditable()` /
 | AS A | `role()` | `String` |
 | I WANT | `want()` | `String` |
 | SO THAT | `soThat()` | `String` |
-| Status | `status()` | `UserStoryStatus`: `TODO`, `WIP`, `DONE`, `BLOCKED` |
+| Status | `status()` | `UserStoryStatus`: `TODO`, `WIP`, `DONE`, `BLOCKED`, `CLOSED` |
 | Technical context | `technicalContext()` | `String` |
 | Notes | `notes()` | `String` |
 | Dependencies | `dependencies()` | `ObservableList<String>` |

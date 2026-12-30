@@ -209,4 +209,11 @@ public class UserStoryMarkdownTest {
 
         then(a).isNotEqualTo(b);
     }
+
+    @Test
+    public void every_standard_status_is_parsed() {
+        for (final String status : List.of("TODO", "WIP", "DONE", "BLOCKED", "CLOSED")) {
+            then(markdown.parse(STORY.replace("WIP", status)).status()).isEqualTo(UserStoryStatus.valueOf(status));
+        }
+    }
 }
