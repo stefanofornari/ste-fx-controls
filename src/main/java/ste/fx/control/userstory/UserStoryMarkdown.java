@@ -119,7 +119,7 @@ public class UserStoryMarkdown implements Safe {
         final StringBuilder out = new StringBuilder();
         out.append("## ").append(story.id()).append(" — ").append(story.title()).append("\n\n");
         out.append("### User Story\n\n```\n");
-        out.append("AS A ").append(story.role()).append('\n');
+        out.append("AS ").append(story.article()).append(' ').append(story.role()).append('\n');
         out.append("I WANT ").append(story.want()).append('\n');
         out.append("SO THAT ").append(story.soThat()).append("\n```\n\n");
         out.append("#### Status\n").append(story.status()).append("\n\n");
@@ -129,7 +129,11 @@ public class UserStoryMarkdown implements Safe {
         } else {
             story.dependencies().forEach(d -> out.append("- ").append(d).append('\n'));
         }
-        out.append("\n#### Technical Context & Constraints\n").append(story.technicalContext()).append("\n\n");
+        out.append('\n');
+        // no longer part of the template: written back only for stories that have it
+        if (!story.technicalContext().isEmpty()) {
+            out.append("#### Technical Context & Constraints\n").append(story.technicalContext()).append("\n\n");
+        }
         out.append("#### Notes\n").append(story.notes()).append("\n\n");
         out.append("### Acceptance Criteria\n\n```gherkin\n");
         out.append(String.join("\n\n", story.scenarios())).append("\n```\n\n");
@@ -142,11 +146,18 @@ public class UserStoryMarkdown implements Safe {
 
     private void parseUserStory(final UserStory story, final List<String> lines) {
         final String[] prefixes = {"AS A ", "I WANT ", "SO THAT "};
+        final String an = "AS AN ";
         final String[] values = new String[prefixes.length];
         int index = -1;
 
         for (final String line : lines == null ? List.<String>of() : lines) {
             if (line.startsWith("```")) {
+                continue;
+            }
+            if (line.startsWith(an)) {
+                index = 0;
+                values[index] = line.substring(an.length());
+                story.article("AN");
                 continue;
             }
             int matched = -1;

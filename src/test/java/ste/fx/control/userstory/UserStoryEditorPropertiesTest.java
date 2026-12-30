@@ -40,7 +40,7 @@ class UserStoryEditorPropertiesTest extends ApplicationTest {
 
     private static final String[] TEXT_FIELDS = {
         "#idField", "#domainField", "#titleField", "#roleField", "#wantArea", "#soThatArea",
-        "#dependenciesField", "#technicalContextArea", "#notesArea"
+        "#dependenciesField", "#notesArea"
     };
 
     private UserStoryEditor editor;

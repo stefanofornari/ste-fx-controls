@@ -304,7 +304,7 @@ pane.actions().add(copy);
 
 ## UserStoryEditor
 
-A form to view and edit a user story in the Uzzo format: identifier, domain, title, role, goal, benefit, status, dependencies, acceptance scenarios, technical context and notes. It is a `VBox`, to be added to a scene like any other node.
+A form to view and edit a user story in the Uzzo format: identifier, domain, title, role, goal, benefit, status, dependencies, acceptance scenarios, and notes. It is a `VBox`, to be added to a scene like any other node.
 
 The application talks to it through its properties. The editor does not read or write files.
 
@@ -327,11 +327,11 @@ Each property has the accessors `story()` / `story(value)`, `domainEditable()` /
 | Identifier | `id()` | `String` |
 | Domain | `domain()` | `String` |
 | Title | `title()` | `String` |
+| AS A / AS AN | `article()` | `String` |
 | AS A | `role()` | `String` |
 | I WANT | `want()` | `String` |
 | SO THAT | `soThat()` | `String` |
 | Status | `status()` | `UserStoryStatus`: `TODO`, `WIP`, `DONE`, `BLOCKED`, `CLOSED` |
-| Technical context | `technicalContext()` | `String` |
 | Notes | `notes()` | `String` |
 | Dependencies | `dependencies()` | `ObservableList<String>` |
 | Scenarios | `scenarios()` | `ObservableList<String>`, one Gherkin scenario each |
