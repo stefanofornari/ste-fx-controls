@@ -23,13 +23,13 @@
 | id | title | status |
 |---|---|---|
 | documentation/US-000006 | Create developer documentation (README) for human and LLM consumption | DONE |
-| documentation/US-000010 | Make ActionTitledPane available to developers | WIP |
-| documentation/US-000078 | Make UserStoryEditor available to developers | WIP |
+| documentation/US-000010 | Make ActionTitledPane available to developers | DONE |
+| documentation/US-000078 | Make UserStoryEditor available to developers | DONE |
 
 ## action-titled-pane
 | id | title | status |
 |---|---|---|
-| action-titled-pane/US-000009 | Act on a pane from its title | WIP |
+| action-titled-pane/US-000009 | Act on a pane from its title | DONE |
 
 ## user-story-editor
 | id | title | status |
@@ -42,9 +42,9 @@
 | user-story-editor/US-000070 | Raw Markdown Tab Synchronized with Structured View | TODO |
 | user-story-editor/US-000071 | Markdown Preview Button | TODO |
 | user-story-editor/US-000072 | Unsaved-Changes Indication | TODO |
-| user-story-editor/US-000073 | Read-Only Mode | WIP |
+| user-story-editor/US-000073 | Read-Only Mode | DONE |
 | user-story-editor/US-000076 | Constrain Dependencies to Existing User Stories (deferred) | TODO |
-| user-story-editor/US-000077 | Edit a user story in any application | WIP |
+| user-story-editor/US-000077 | Edit a user story in any application | DONE |
 
 ### Keywords
 - stories
