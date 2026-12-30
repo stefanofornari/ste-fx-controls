@@ -292,7 +292,7 @@ public class UserStoryEditor extends VBox {
         if (row.deleted) {
             // Still expandable, read-only, so the content can be checked before it is lost.
             title.getStyleClass().add("scenario-deleted");
-            action = iconButton(Feather.ROTATE_CCW, "scenario-undo-button", "Undo delete");
+            action = iconButton(Feather.CORNER_UP_LEFT, "scenario-undo-button", "Undo delete");
             action.setOnAction(e -> setDeleted(row, false));
         } else {
             action = iconButton(Feather.TRASH_2, "scenario-delete-button", "Delete");
