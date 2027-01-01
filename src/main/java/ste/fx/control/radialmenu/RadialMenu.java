@@ -42,6 +42,12 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
+/**
+ * A circular menu made of wedge-shaped segments around an optional hub. Each
+ * segment shows a {@link MenuItem}; clicking it selects the item and notifies
+ * the {@link MenuItemSelectionCallback}. Size, hub and labels are exposed as
+ * bindable properties and the look can be customized with CSS.
+ */
 public class RadialMenu extends Pane {
     private static final double DEFAULT_DIAMETER = 270.0;
     private static final double DEFAULT_INNER_RADIUS_RATIO = 60.0 / 135.0;
@@ -71,10 +77,21 @@ public class RadialMenu extends Pane {
     private MenuItem<?> selectedItem;
     private boolean derivingFontSize;
 
+    /**
+     * Creates a menu without a selection callback.
+     *
+     * @param items the menu items, in clockwise order
+     */
     public RadialMenu(List<? extends MenuItem<?>> items) {
         this(items, null);
     }
 
+    /**
+     * Creates a menu.
+     *
+     * @param items the menu items, in clockwise order
+     * @param selectionCallback notified when the user selects an item (may be null)
+     */
     public RadialMenu(List<? extends MenuItem<?>> items, MenuItemSelectionCallback selectionCallback) {
         this.items = FXCollections.observableArrayList(items);
         this.segments = FXCollections.observableArrayList();
@@ -117,10 +134,20 @@ public class RadialMenu extends Pane {
         buildSegments();
     }
 
+    /**
+     * Sets the callback notified when the user selects an item.
+     *
+     * @param callback the callback, or {@code null} for none
+     */
     public void setSelectionCallback(MenuItemSelectionCallback callback) {
         this.selectionCallback = callback;
     }
 
+    /**
+     * Returns the selected item.
+     *
+     * @return the selected item, or {@code null} if none
+     */
     public MenuItem<?> selectedItem() {
         return selectedItem;
     }
@@ -139,30 +166,63 @@ public class RadialMenu extends Pane {
         applySelection(item);
     }
 
+    /**
+     * Clears the selection without invoking the selection callback.
+     */
     public final void clearSelection() {
         applySelection(null);
     }
 
+    /**
+     * The outer diameter of the menu, in pixels.
+     *
+     * @return the diameter property
+     */
     public final DoubleProperty diameterProperty() {
         return diameter;
     }
 
+    /**
+     * Returns the outer diameter.
+     *
+     * @return the diameter, in pixels
+     */
     public final double diameter() {
         return diameter.get();
     }
 
+    /**
+     * Sets the outer diameter.
+     *
+     * @param value the diameter, in pixels
+     */
     public final void diameter(double value) {
         diameter.set(value);
     }
 
+    /**
+     * The hub radius as a ratio of the outer radius.
+     *
+     * @return the inner radius ratio property
+     */
     public final DoubleProperty innerRadiusRatioProperty() {
         return innerRadiusRatio;
     }
 
+    /**
+     * Returns the hub radius as a ratio of the outer radius.
+     *
+     * @return the inner radius ratio
+     */
     public final double innerRadiusRatio() {
         return innerRadiusRatio.get();
     }
 
+    /**
+     * Sets the hub radius as a ratio of the outer radius.
+     *
+     * @param value the inner radius ratio
+     */
     public final void innerRadiusRatio(double value) {
         innerRadiusRatio.set(value);
     }
@@ -171,43 +231,90 @@ public class RadialMenu extends Pane {
      * Whether the hub opening is present. When {@code false} the hub shrinks to
      * radius 0 and the wedges extend to the centre; {@link #innerRadiusRatio()}
      * is kept and applies again as soon as the hub is shown.
+     *
+     * @return the hub visible property
      */
     public final BooleanProperty hubVisibleProperty() {
         return hubVisible;
     }
 
+    /**
+     * Returns whether the hub opening is present.
+     *
+     * @return {@code true} if the hub is visible
+     */
     public final boolean hubVisible() {
         return hubVisible.get();
     }
 
+    /**
+     * Shows or hides the hub opening.
+     *
+     * @param value {@code true} to show the hub
+     */
     public final void hubVisible(boolean value) {
         hubVisible.set(value);
     }
 
+    /**
+     * Where labels sit between the hub (0) and the outer edge (1).
+     *
+     * @return the label radius ratio property
+     */
     public final DoubleProperty labelRadiusRatioProperty() {
         return labelRadiusRatio;
     }
 
+    /**
+     * Returns where labels sit between the hub and the outer edge.
+     *
+     * @return the label radius ratio
+     */
     public final double labelRadiusRatio() {
         return labelRadiusRatio.get();
     }
 
+    /**
+     * Sets where labels sit between the hub and the outer edge.
+     *
+     * @param value the label radius ratio
+     */
     public final void labelRadiusRatio(double value) {
         labelRadiusRatio.set(value);
     }
 
+    /**
+     * The font size of the segment labels.
+     *
+     * @return the label font size property
+     */
     public final DoubleProperty labelFontSizeProperty() {
         return labelFontSize;
     }
 
+    /**
+     * Returns the font size of the segment labels.
+     *
+     * @return the label font size
+     */
     public final double labelFontSize() {
         return labelFontSize.get();
     }
 
+    /**
+     * Sets the font size of the segment labels.
+     *
+     * @param value the label font size
+     */
     public final void labelFontSize(double value) {
         labelFontSize.set(value);
     }
 
+    /**
+     * Returns the label nodes, one per item.
+     *
+     * @return the read-only list of labels
+     */
     public ObservableList<Text> labels() {
         return labelsView;
     }
@@ -529,6 +636,11 @@ public class RadialMenu extends Pane {
         return path;
     }
 
+    /**
+     * Returns the menu items.
+     *
+     * @return the items, in clockwise order
+     */
     public ObservableList<MenuItem<?>> items() {
         return items;
     }

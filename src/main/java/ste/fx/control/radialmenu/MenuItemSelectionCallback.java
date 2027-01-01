@@ -15,7 +15,16 @@
  */
 package ste.fx.control.radialmenu;
 
+/**
+ * A listener for menu selection events.
+ */
 @FunctionalInterface
 public interface MenuItemSelectionCallback {
+
+    /**
+     * Called when the user selects a menu item.
+     *
+     * @param selectedItem the item the user selected
+     */
     void onSelection(MenuItem<?> selectedItem);
 }

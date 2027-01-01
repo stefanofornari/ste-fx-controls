@@ -48,89 +48,253 @@ public class UserStory {
     private final ObservableList<String> references = FXCollections.observableArrayList();
     private final ObservableList<String> keywords = FXCollections.observableArrayList();
 
-    /** @return the story identifier, e.g. {@code US-000064} */
+    /**
+     * Creates an empty story.
+     */
+    public UserStory() {
+    }
+
+    /**
+     * Returns the story identifier, e.g. {@code US-000064}.
+     *
+     * @return the story identifier
+     */
     public String id() { return id.get(); }
-    /** @param value the story identifier */
+
+    /**
+     * Sets the story identifier, e.g. {@code US-000064}.
+     *
+     * @param value the story identifier
+     */
     public void id(final String value) { id.set(text(value)); }
-    /** @return the story identifier property */
+
+    /**
+     * Returns the property holding the story identifier.
+     *
+     * @return the story identifier property
+     */
     public StringProperty idProperty() { return id; }
 
-    /** @return the knowledge base domain, e.g. {@code ui/menu}; not part of the story markdown */
+    /**
+     * Returns the knowledge base domain, e.g. {@code ui/menu}; not part of the story markdown.
+     *
+     * @return the knowledge base domain
+     */
     public String domain() { return domain.get(); }
-    /** @param value the knowledge base domain */
+
+    /**
+     * Sets the knowledge base domain.
+     *
+     * @param value the knowledge base domain
+     */
     public void domain(final String value) { domain.set(text(value)); }
-    /** @return the domain property */
+
+    /**
+     * Returns the property holding the knowledge base domain.
+     *
+     * @return the domain property
+     */
     public StringProperty domainProperty() { return domain; }
 
-    /** @return the story title */
+    /**
+     * Returns the story title.
+     *
+     * @return the story title
+     */
     public String title() { return title.get(); }
-    /** @param value the story title */
+
+    /**
+     * Sets the story title.
+     *
+     * @param value the story title
+     */
     public void title(final String value) { title.set(text(value)); }
-    /** @return the title property */
+
+    /**
+     * Returns the property holding the story title.
+     *
+     * @return the title property
+     */
     public StringProperty titleProperty() { return title; }
 
-    /** @return the "AS A" role */
+    /**
+     * Returns the "AS A" role.
+     *
+     * @return the "AS A" role
+     */
     public String role() { return role.get(); }
-    /** @param value the "AS A" role */
+
+    /**
+     * Sets the "AS A" role.
+     *
+     * @param value the "AS A" role
+     */
     public void role(final String value) { role.set(text(value)); }
-    /** @return the role property */
+
+    /**
+     * Returns the property holding the "AS A" role.
+     *
+     * @return the role property
+     */
     public StringProperty roleProperty() { return role; }
 
-    /** @return the article before the role: {@code A} (default) or {@code AN} */
+    /**
+     * Returns the article before the role: {@code A} (default) or {@code AN}.
+     *
+     * @return the article before the role
+     */
     public String article() { return article.get(); }
-    /** @param value {@code AN}, or anything else for {@code A} */
+
+    /**
+     * Sets the article before the role. {@code AN} is preserved; anything else is {@code A}.
+     *
+     * @param value {@code AN}, or anything else for {@code A}
+     */
     public void article(final String value) { article.set("AN".equals(value) ? "AN" : "A"); }
-    /** @return the article property */
+
+    /**
+     * Returns the property holding the article.
+     *
+     * @return the article property
+     */
     public StringProperty articleProperty() { return article; }
 
-    /** @return the "I WANT" goal */
+    /**
+     * Returns the "I WANT" goal.
+     *
+     * @return the "I WANT" goal
+     */
     public String want() { return want.get(); }
-    /** @param value the "I WANT" goal */
+
+    /**
+     * Sets the "I WANT" goal.
+     *
+     * @param value the "I WANT" goal
+     */
     public void want(final String value) { want.set(text(value)); }
-    /** @return the want property */
+
+    /**
+     * Returns the property holding the "I WANT" goal.
+     *
+     * @return the want property
+     */
     public StringProperty wantProperty() { return want; }
 
-    /** @return the "SO THAT" benefit */
+    /**
+     * Returns the "SO THAT" benefit.
+     *
+     * @return the "SO THAT" benefit
+     */
     public String soThat() { return soThat.get(); }
-    /** @param value the "SO THAT" benefit */
+
+    /**
+     * Sets the "SO THAT" benefit.
+     *
+     * @param value the "SO THAT" benefit
+     */
     public void soThat(final String value) { soThat.set(text(value)); }
-    /** @return the so-that property */
+
+    /**
+     * Returns the property holding the "SO THAT" benefit.
+     *
+     * @return the so-that property
+     */
     public StringProperty soThatProperty() { return soThat; }
 
-    /** @return the workflow status, {@link UserStoryStatus#TODO} by default */
+    /**
+     * Returns the workflow status, {@link UserStoryStatus#TODO} by default.
+     *
+     * @return the workflow status
+     */
     public UserStoryStatus status() { return status.get(); }
-    /** @param value the workflow status; {@code null} resets to {@link UserStoryStatus#TODO} */
+
+    /**
+     * Sets the workflow status; {@code null} resets to {@link UserStoryStatus#TODO}.
+     *
+     * @param value the workflow status
+     */
     public void status(final UserStoryStatus value) { status.set(value == null ? UserStoryStatus.TODO : value); }
-    /** @return the status property */
+
+    /**
+     * Returns the property holding the workflow status.
+     *
+     * @return the status property
+     */
     public ObjectProperty<UserStoryStatus> statusProperty() { return status; }
 
-    /** @return the technical context and constraints text */
+    /**
+     * Returns the technical context and constraints text.
+     *
+     * @return the technical context and constraints text
+     */
     public String technicalContext() { return technicalContext.get(); }
-    /** @param value the technical context and constraints text */
+
+    /**
+     * Sets the technical context and constraints text.
+     *
+     * @param value the technical context and constraints text
+     */
     public void technicalContext(final String value) { technicalContext.set(text(value)); }
-    /** @return the technical context property */
+
+    /**
+     * Returns the property holding the technical context and constraints text.
+     *
+     * @return the technical context property
+     */
     public StringProperty technicalContextProperty() { return technicalContext; }
 
-    /** @return the notes text */
+    /**
+     * Returns the notes text.
+     *
+     * @return the notes text
+     */
     public String notes() { return notes.get(); }
-    /** @param value the notes text */
+
+    /**
+     * Sets the notes text.
+     *
+     * @param value the notes text
+     */
     public void notes(final String value) { notes.set(text(value)); }
-    /** @return the notes property */
+
+    /**
+     * Returns the property holding the notes text.
+     *
+     * @return the notes property
+     */
     public StringProperty notesProperty() { return notes; }
 
-    /** @return the observable list of dependency story IDs */
+    /**
+     * Returns the observable list of dependency story IDs.
+     *
+     * @return the observable list of dependency story IDs
+     */
     public ObservableList<String> dependencies() { return dependencies; }
 
-    /** @return the observable list of Gherkin scenarios, each as its full text */
+    /**
+     * Returns the observable list of Gherkin scenarios, each as its full text.
+     *
+     * @return the observable list of Gherkin scenarios
+     */
     public ObservableList<String> scenarios() { return scenarios; }
 
-    /** @return the observable list of references (markdown list item text) */
+    /**
+     * Returns the observable list of references (markdown list item text).
+     *
+     * @return the observable list of references
+     */
     public ObservableList<String> references() { return references; }
 
-    /** @return the observable list of keywords */
+    /**
+     * Returns the observable list of keywords.
+     *
+     * @return the observable list of keywords
+     */
     public ObservableList<String> keywords() { return keywords; }
 
     /**
+     * Renders this story as Uzzo user story markdown.
+     *
      * @return this story rendered as Uzzo user story markdown
      */
     public String toMarkdown() {

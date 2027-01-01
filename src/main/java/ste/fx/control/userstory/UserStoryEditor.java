@@ -102,36 +102,52 @@ public class UserStoryEditor extends VBox {
         }
     }
 
+    /** FXML-injected {@code headerForm}. */
     @FXML
     protected GridPane headerForm;
+    /** FXML-injected {@code idField}. */
     @FXML
     protected TextField idField;
+    /** FXML-injected {@code domainField}. */
     @FXML
     protected TextField domainField;
+    /** FXML-injected {@code titleField}. */
     @FXML
     protected TextField titleField;
+    /** FXML-injected {@code roleField}. */
     @FXML
     protected TextField roleField;
+    /** FXML-injected {@code wantArea}. */
     @FXML
     protected TextArea wantArea;
+    /** FXML-injected {@code soThatArea}. */
     @FXML
     protected TextArea soThatArea;
+    /** FXML-injected {@code statusBox}. */
     @FXML
     protected ComboBox<UserStoryStatus> statusBox;
+    /** FXML-injected {@code dependenciesField}. */
     @FXML
     protected TextField dependenciesField;
+    /** FXML-injected {@code criteriaTab}. */
     @FXML
     protected Tab criteriaTab;
+    /** FXML-injected {@code criteriaForm}. */
     @FXML
     protected VBox criteriaForm;
+    /** FXML-injected {@code notesForm}. */
     @FXML
     protected VBox notesForm;
+    /** FXML-injected {@code notesArea}. */
     @FXML
     protected TextArea notesArea;
+    /** FXML-injected {@code scenarioScroll}. */
     @FXML
     protected ScrollPane scenarioScroll;
+    /** FXML-injected {@code scenarioBox}. */
     @FXML
     protected VBox scenarioBox;
+    /** FXML-injected {@code addScenarioButton}. */
     @FXML
     protected Button addScenarioButton;
 
@@ -161,49 +177,109 @@ public class UserStoryEditor extends VBox {
         initializeReadOnly();
     }
 
-    /** @return the edited story, or {@code null} */
+    /**
+     * Returns the edited story.
+     *
+     * @return the edited story, or {@code null}
+     */
     public UserStory story() { return story.get(); }
 
-    /** @param value the story to edit, or {@code null} to clear the editor */
+    /**
+     * Sets the story to edit.
+     *
+     * @param value the story to edit, or {@code null} to clear the editor
+     */
     public void story(final UserStory value) { story.set(value); }
 
-    /** @return the property holding the edited story */
+    /**
+     * The edited story.
+     *
+     * @return the property holding the edited story
+     */
     public ObjectProperty<UserStory> storyProperty() { return story; }
 
-    /** Same as {@link #story()}, for FXML and property tools. */
+    /**
+     * Same as {@link #story()}, for FXML and property tools.
+     *
+     * @return the edited story, or {@code null}
+     */
     public UserStory getStory() { return story(); }
 
-    /** Same as {@link #story(UserStory)}, for FXML and property tools. */
+    /**
+     * Same as {@link #story(UserStory)}, for FXML and property tools.
+     *
+     * @param value the story to edit, or {@code null}
+     */
     public void setStory(final UserStory value) { story(value); }
 
-    /** @return whether the user can change the domain field, {@code true} by default */
+    /**
+     * Returns whether the user can change the domain field.
+     *
+     * @return whether the domain is editable, {@code true} by default
+     */
     public boolean domainEditable() { return domainEditable.get(); }
 
-    /** @param value whether the user can change the domain field */
+    /**
+     * Sets whether the user can change the domain field.
+     *
+     * @param value whether the domain is editable
+     */
     public void domainEditable(final boolean value) { domainEditable.set(value); }
 
-    /** @return the property telling whether the user can change the domain field */
+    /**
+     * Whether the user can change the domain field.
+     *
+     * @return the domain editable property
+     */
     public BooleanProperty domainEditableProperty() { return domainEditable; }
 
-    /** Same as {@link #domainEditable()}, for FXML. */
+    /**
+     * Same as {@link #domainEditable()}, for FXML.
+     *
+     * @return whether the domain is editable
+     */
     public boolean isDomainEditable() { return domainEditable(); }
 
-    /** Same as {@link #domainEditable(boolean)}, for FXML. */
+    /**
+     * Same as {@link #domainEditable(boolean)}, for FXML.
+     *
+     * @param value whether the domain is editable
+     */
     public void setDomainEditable(final boolean value) { domainEditable(value); }
 
-    /** @return whether the editor is read-only, {@code false} by default */
+    /**
+     * Returns whether the editor is read-only.
+     *
+     * @return whether the editor is read-only, {@code false} by default
+     */
     public boolean readOnly() { return readOnly.get(); }
 
-    /** @param value whether the user can only look at the story */
+    /**
+     * Sets whether the user can only look at the story.
+     *
+     * @param value {@code true} for read-only
+     */
     public void readOnly(final boolean value) { readOnly.set(value); }
 
-    /** @return the property telling whether the editor is read-only */
+    /**
+     * Whether the editor is read-only.
+     *
+     * @return the read-only property
+     */
     public BooleanProperty readOnlyProperty() { return readOnly; }
 
-    /** Same as {@link #readOnly()}, for FXML. */
+    /**
+     * Same as {@link #readOnly()}, for FXML.
+     *
+     * @return whether the editor is read-only
+     */
     public boolean isReadOnly() { return readOnly(); }
 
-    /** Same as {@link #readOnly(boolean)}, for FXML. */
+    /**
+     * Same as {@link #readOnly(boolean)}, for FXML.
+     *
+     * @param value {@code true} for read-only
+     */
     public void setReadOnly(final boolean value) { readOnly(value); }
 
     // Text stays selectable in read-only mode, so fields are made non-editable

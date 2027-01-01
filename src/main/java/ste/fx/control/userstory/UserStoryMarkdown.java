@@ -24,13 +24,16 @@ import java.util.regex.Pattern;
 import ste.lazyjava.safe.Safe;
 
 /**
- * Converts a {@link UserStory} to and from the Uzzo user story markdown format
- *.
+ * Converts a {@link UserStory} to and from the Uzzo user story markdown format.
  *
  * <p>Parsing is structural only: no INVEST or Gherkin semantic validation is done.
  * Sections other than the title and the user story block are optional.
  */
 public class UserStoryMarkdown implements Safe {
+
+    /** Creates a converter. */
+    public UserStoryMarkdown() {
+    }
 
     private static final String SECTION_USER_STORY = "user story";
     private static final String SECTION_STATUS = "status";

@@ -21,6 +21,8 @@ package ste.fx.control.userstory;
 public class UserStoryParseException extends IllegalArgumentException {
 
     /**
+     * Creates the exception with a description of what is wrong with the markdown.
+     *
      * @param message a description of what is wrong with the markdown
      */
     public UserStoryParseException(final String message) {

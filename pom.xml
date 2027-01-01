@@ -8,6 +8,32 @@
     <artifactId>ste-fx-controls</artifactId>
     <version>0.0.0-SNAPSHOT</version>
 
+    <name>Ste FX Controls</name>
+    <description>Reusable JavaFX components: RadialMenu, ActionTitledPane and UserStoryEditor</description>
+    <url>https://github.com/stefanofornari/ste-fx-controls</url>
+
+    <licenses>
+        <license>
+            <name>Apache License, Version 2.0</name>
+            <url>https://www.apache.org/licenses/LICENSE-2.0.txt</url>
+        </license>
+    </licenses>
+
+    <scm>
+        <connection>scm:git:https://github.com/stefanofornari/ste-fx-controls.git</connection>
+        <developerConnection>scm:git:ssh://git@github.com/stefanofornari/ste-fx-controls.git</developerConnection>
+        <url>https://github.com/stefanofornari/ste-fx-controls</url>
+        <tag>HEAD</tag>
+    </scm>
+
+    <developers>
+        <developer>
+            <name>Stefano Fornari</name>
+            <email>stefano.fornari@gmail.com</email>
+            <url>https://github.com/stefanofornari</url>
+        </developer>
+    </developers>
+
     <properties>
         <maven.compiler.source>21</maven.compiler.source>
         <maven.compiler.target>21</maven.compiler.target>
@@ -93,14 +119,28 @@
                     <target>21</target>
                 </configuration>
             </plugin>
-<plugin>
-            <groupId>org.openjfx</groupId>
-            <artifactId>javafx-maven-plugin</artifactId>
-            <version>0.0.8</version>
-            <configuration>
-                <mainClass>ste.fx.control.AppLauncher</mainClass>
-            </configuration>
-        </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-jar-plugin</artifactId>
+                <version>3.4.1</version>
+                <configuration>
+                    <!-- the demo stays in the repo (mvn javafx:run) but is never published -->
+                    <excludes>
+                        <exclude>ste/fx/control/App.class</exclude>
+                        <exclude>ste/fx/control/AppLauncher.class</exclude>
+                        <exclude>ste/fx/control/App$*.class</exclude>
+                        <exclude>ste/fx/control/demo.css</exclude>
+                    </excludes>
+                </configuration>
+            </plugin>
+            <plugin>
+                <groupId>org.openjfx</groupId>
+                <artifactId>javafx-maven-plugin</artifactId>
+                <version>0.0.8</version>
+                <configuration>
+                    <mainClass>ste.fx.control.AppLauncher</mainClass>
+                </configuration>
+            </plugin>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-surefire-plugin</artifactId>
@@ -120,5 +160,54 @@
             </plugin>
         </plugins>
     </build>
-    <name>Ste FX Controls</name>
+
+    <profiles>
+        <profile>
+            <id>release</id>
+            <build>
+                <plugins>
+                    <plugin>
+                        <groupId>org.apache.maven.plugins</groupId>
+                        <artifactId>maven-source-plugin</artifactId>
+                        <version>3.3.1</version>
+                        <executions>
+                            <execution>
+                                <id>attach-sources</id>
+                                <goals>
+                                    <goal>jar</goal>
+                                </goals>
+                            </execution>
+                        </executions>
+                        <configuration>
+                            <excludes>
+                                <exclude>**/App.java</exclude>
+                                <exclude>**/AppLauncher.java</exclude>
+                                <exclude>**/demo.css</exclude>
+                            </excludes>
+                        </configuration>
+                    </plugin>
+                    <plugin>
+                        <groupId>org.apache.maven.plugins</groupId>
+                        <artifactId>maven-javadoc-plugin</artifactId>
+                        <version>3.12.0</version>
+                        <executions>
+                            <execution>
+                                <id>attach-javadocs</id>
+                                <goals>
+                                    <goal>jar</goal>
+                                </goals>
+                            </execution>
+                        </executions>
+                        <configuration>
+                            <quiet>true</quiet>
+                            <sourceFileExcludes>
+                                <exclude>**/App.java</exclude>
+                                <exclude>**/AppLauncher.java</exclude>
+                            </sourceFileExcludes>
+                        </configuration>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
+    </profiles>
 </project>

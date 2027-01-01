@@ -17,7 +17,30 @@ package ste.fx.control.userstory;
 
 /**
  * Workflow status of a user story, as defined by the Uzzo user story standard.
+ *
+ * <p>The constants are:
+ * <ul>
+ * <li>{@link #TODO}: the story is not started</li>
+ * <li>{@link #WIP}: the story is in progress</li>
+ * <li>{@link #DONE}: the story is done</li>
+ * <li>{@link #BLOCKED}: the story is blocked</li>
+ * <li>{@link #CLOSED}: the story is closed</li>
+ * </ul>
  */
 public enum UserStoryStatus {
-    TODO, WIP, DONE, BLOCKED, CLOSED
+
+    /** The story is not started. */
+    TODO,
+
+    /** The story is in progress. */
+    WIP,
+
+    /** The story is done. */
+    DONE,
+
+    /** The story is blocked. */
+    BLOCKED,
+
+    /** The story is closed. */
+    CLOSED
 }

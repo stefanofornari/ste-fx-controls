@@ -41,6 +41,9 @@ public class ActionTitledPane extends TitledPane {
     private final HBox actionsBox = new HBox();
     private final HBox header = new HBox(title, actionsBox);
 
+    /**
+     * Creates an empty pane.
+     */
     public ActionTitledPane() {
         getStyleClass().add("action-titled-pane");
         header.getStyleClass().add("title-header");
@@ -67,6 +70,8 @@ public class ActionTitledPane extends TitledPane {
     }
 
     /**
+     * Returns the nodes shown on the right of the title, in order.
+     *
      * @return the nodes shown on the right of the title, in order
      */
     public ObservableList<Node> actions() {

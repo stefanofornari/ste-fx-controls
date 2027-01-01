@@ -15,7 +15,23 @@
  */
 package ste.fx.control.radialmenu;
 
+/**
+ * A menu entry: a label, an optional icon and a caller-defined payload returned
+ * on selection.
+ *
+ * @param <T> the type of the action payload
+ * @param label the display text for the segment
+ * @param icon the icon shown above the label (may be null)
+ * @param actionPayload the payload returned to the selection callback
+ */
 public record MenuItem<T>(String label, javafx.scene.Node icon, T actionPayload) {
+
+    /**
+     * Creates a menu item without an icon.
+     *
+     * @param label the display text for the segment
+     * @param actionPayload the payload returned to the selection callback
+     */
     public MenuItem(String label, T actionPayload) {
         this(label, null, actionPayload);
     }
